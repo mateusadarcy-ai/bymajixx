@@ -1,0 +1,30 @@
+package com.sena.bymajixx.mappers;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import com.sena.bymajixx.dto.UsuarioDto;
+import com.sena.bymajixx.models.Usuario;
+
+@Mapper (componentModel = "spring")
+public interface UsuarioMapper {
+
+@Mapping (source = "nom", target ="nomb")
+@Mapping (source = "ape", target ="apell")
+@Mapping (source = "corr", target ="corre")
+@Mapping (source = "ubi", target ="ubic")
+@Mapping (source = "local", target ="locali")
+@Mapping (source = "tel", target ="tele")
+UsuarioDto convierteDto (Usuario usuario);
+
+
+@Mapping (source = "nomb", target ="nom")
+@Mapping (source = "apell", target ="ape")
+@Mapping (source = "corre", target ="corr")
+@Mapping (source = "ubic", target ="ubi")
+@Mapping (source = "locali",target ="local")
+@Mapping (source ="tele", target = "tel")
+Usuario convertToEntity(UsuarioDto usuarioDto);
+
+
+}
