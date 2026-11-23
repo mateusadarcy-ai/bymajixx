@@ -1,6 +1,5 @@
 package com.sena.bymajixx.repositoryes;
 
-import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

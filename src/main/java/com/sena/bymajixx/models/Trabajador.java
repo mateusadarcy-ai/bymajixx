@@ -1,6 +1,5 @@
 package com.sena.bymajixx.models;
 
-import java.util.Optional;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
