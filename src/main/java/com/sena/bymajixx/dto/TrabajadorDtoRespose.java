@@ -1,0 +1,20 @@
+package com.sena.bymajixx.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+
+@Getter @Setter 
+@NoArgsConstructor 
+@AllArgsConstructor 
+@lombok.SuperBuilder 
+public class TrabajadorDtoRespose extends UsuarioDto{
+
+    private String tipTrab;
+    private Integer salario;
+    private String estado;
+    private String turno;
+
+}
