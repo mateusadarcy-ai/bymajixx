@@ -19,6 +19,6 @@ public interface UsuarioServices {
     UsuarioDto actualizar(Long id, UsuarioDto usuarioDto);
 
     //Eliminar un usuario por su Id
-    String eliminar(Long id);
+    void  eliminar(Long id);
 
 }
