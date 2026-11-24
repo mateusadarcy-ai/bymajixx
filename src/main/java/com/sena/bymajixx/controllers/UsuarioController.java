@@ -32,7 +32,7 @@ public class UsuarioController {
 
     //registrar un nuevo usuario
     @PostMapping
-    public ResponseEntity<UsuarioDto> guadar (@Valid @RequestBody  UsuarioDto usuarioDto) {
+    public ResponseEntity<UsuarioDto> guardar (@Valid @RequestBody  UsuarioDto usuarioDto) {
         UsuarioDto usuarioGuardado = usuarioServices.guardar(usuarioDto);
         return ResponseEntity
         .status(HttpStatus.CREATED)
@@ -59,7 +59,19 @@ public class UsuarioController {
     public ResponseEntity<UsuarioDto> update(@PathVariable Long id, @RequestBody UsuarioDto dto) {
         UsuarioDto usuarioActualizado = usuarioServices.actualizar(id, dto);
         return ResponseEntity.ok(usuarioActualizado);
+
+
     }
+
+    //Actualizar ocultando ID
+    @PutMapping ("/actualizar")
+    public ResponseEntity<UsuarioDto> update2(
+        @RequestBody UsuarioDto dto) {
+            Long id = dto.getId();
+            UsuarioDto usuarioActualizado =usuarioServices.actualizar(id, dto);
+
+            return ResponseEntity.ok(usuarioActualizado);
+        }
     //consultar por post
     @PostMapping("/actualizar")
     public ResponseEntity<UsuarioDto> updatePost(@RequestBody UsuarioDto dto) {
