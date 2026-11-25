@@ -9,17 +9,14 @@
 		<version>4.1.2</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-
 	<groupId>com.sena</groupId>
-	<artifactId>practica03</artifactId>
+	<artifactId>bymajixx</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>practica03</name>
+	<name>bymajixx</name>
 	<description>Proyecto de practica con Spring Boot</description>
 
 	<properties>
 		<java.version>25</java.version>
-		<lombok.version>1.18.40</lombok.version>
-		<mapstruct.version>1.6.3</mapstruct.version>
 	</properties>
 
 	<dependencies>
@@ -34,10 +31,10 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- Web MVC, Validación y Seguridad -->
+		<!-- Web y Validación -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
+			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -45,7 +42,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-security</artifactId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 
 		<!-- Herramientas de Desarrollo -->
@@ -65,7 +62,7 @@
 		<dependency>
 			<groupId>org.mapstruct</groupId>
 			<artifactId>mapstruct</artifactId>
-			<version>${mapstruct.version}</version>
+			<version>1.6.3</version>
 		</dependency>
 
 		<!-- Pruebas -->
@@ -84,11 +81,14 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<!--dependencia
+		para la seguridad de la aplicación-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-security-test</artifactId>
-			<scope>test</scope>
+			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -117,7 +117,7 @@
 						<path>
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
-							<version>${lombok.version}</version>
+							<version>1.18.36</version>
 						</path>
 						<path>
 							<groupId>org.projectlombok</groupId>
@@ -127,7 +127,7 @@
 						<path>
 							<groupId>org.mapstruct</groupId>
 							<artifactId>mapstruct-processor</artifactId>
-							<version>${mapstruct.version}</version>
+							<version>1.6.3</version>
 						</path>
 					</annotationProcessorPaths>
 				</configuration>
