@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.sena.bymajixx.dto.UsuarioDto;
 import com.sena.bymajixx.mappers.UsuarioMapper;
 import com.sena.bymajixx.models.Usuario;
+import com.sena.bymajixx.models.auth.UsuarioAuth;
 import com.sena.bymajixx.repositoryes.UsuarioRepository;
 import com.sena.bymajixx.services.UsuarioServices;
 

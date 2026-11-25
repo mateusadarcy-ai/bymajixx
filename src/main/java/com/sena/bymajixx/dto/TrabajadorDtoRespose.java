@@ -4,12 +4,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 
 @Getter @Setter 
 @NoArgsConstructor 
 @AllArgsConstructor 
-@lombok.SuperBuilder 
+@SuperBuilder 
 public class TrabajadorDtoRespose extends UsuarioDto{
 
     private String tipTrab;
