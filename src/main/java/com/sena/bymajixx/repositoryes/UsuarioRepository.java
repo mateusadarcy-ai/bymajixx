@@ -13,6 +13,4 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long>{
 
     boolean existsByTipoDocAndNumDoc(TipoDocumento tipoDoc, String numDoc);
 
-    //Optional<Usuario> findByNom(String nom);
-
 }

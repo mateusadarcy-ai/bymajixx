@@ -23,11 +23,6 @@ public class UsuarioDtoResponsety {
 
     private String corre;
 
-    //Nombre del tipo de documento
-
-    private String tipoDoc;
-    private String numDoc;
-
     //Ubicacion
 
     private String ubic;

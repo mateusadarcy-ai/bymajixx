@@ -23,10 +23,10 @@ public class UsuarioServicesImplement implements UsuarioServices {
 
     private final UsuarioRepository usuarioRepository;
     private final UsuarioAuthRepository UsuarioAuthRepository;
-    private final TipoDocumentoRepository TipoDocumentoRepository;
     private final UsuarioMapper usuarioMapper;
+    private final LocalidadRepository localidadRepository;
 
-     /*
+    /*
      * Inyección de PasswordEncoder para encriptar contraseñas
      * PasswordEncoder es una interfaz de Spring Security que proporciona métodos
      * para encriptar y verificar contraseñas. Se utiliza para proteger las
