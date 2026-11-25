@@ -9,6 +9,4 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long>{
     //esto es para validar que no se repita el tipo de documento y el numero de
     // documento
 
-    boolean existsByTipoDocAndNumDoc(TipoDocumento tipoDoc, String numDoc);
-
 }
