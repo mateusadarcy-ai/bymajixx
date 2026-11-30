@@ -25,7 +25,8 @@ public class UsuarioDtoResponsety {
 
     //Ubicacion
 
-    private String ubic;
-
     private String locali;
+
+    private String barri;
+
 }

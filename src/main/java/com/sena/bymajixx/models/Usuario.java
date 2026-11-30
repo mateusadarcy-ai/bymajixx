@@ -40,8 +40,8 @@ public class Usuario {
     @Column (name = "telefono", nullable = false, length = 20)
     private String tel;
 
-    @Column (name = "ubicacion", nullable = false, length = 60)
-    private String ubi;
+    @Column (name = "barrio", nullable = false, length = 60)
+    private String barr;
 
     @Column (name = "localidad", nullable = false, length = 60)
     private String local;
