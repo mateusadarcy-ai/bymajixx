@@ -59,8 +59,6 @@ public class UsuarioController {
     public ResponseEntity<UsuarioDto> update(@PathVariable Long id, @RequestBody UsuarioDto dto) {
         UsuarioDto usuarioActualizado = usuarioServices.actualizar(id, dto);
         return ResponseEntity.ok(usuarioActualizado);
-
-
     }
 
     //Actualizar ocultando ID

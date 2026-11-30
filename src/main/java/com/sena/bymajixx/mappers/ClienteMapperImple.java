@@ -6,14 +6,14 @@ import com.sena.bymajixx.dto.ClienteDto;
 import com.sena.bymajixx.dto.ClienteDtoResponsety;
 import com.sena.bymajixx.models.Cliente;
 
-@Component 
+@Component
 public class ClienteMapperImple implements ClienteMapper {
 
     @Override
     public  ClienteDtoResponsety toDto (Cliente cliente) {
         if (cliente == null) {
             return null;
-            
+
         }
 
         return  ClienteDtoResponsety.builder()

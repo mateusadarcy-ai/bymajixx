@@ -22,9 +22,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 
 
-@RestController 
+@RestController
 @RequestMapping ("api/trabajadores")
-@RequiredArgsConstructor 
+@RequiredArgsConstructor
 public class TrabajadorController {
     private final TrabajadorServices trabajadorServices;
 
@@ -32,7 +32,6 @@ public class TrabajadorController {
     public ResponseEntity<TrabajadorDtoRespose> guardar(@RequestBody TrabajadorDto trabajadorDto) {
         TrabajadorDtoRespose trabajadorGuardado =trabajadorServices.guardar(trabajadorDto);
 
-        
         return ResponseEntity
         .status(HttpStatus.CREATED)
         .body(trabajadorGuardado);
@@ -42,12 +41,12 @@ public class TrabajadorController {
     public ResponseEntity <List<TrabajadorDtoRespose>>Listar(){
         return ResponseEntity.ok(trabajadorServices.Listartodos());
     }
-    
+
     @GetMapping("/{id}")
     public ResponseEntity<TrabajadorDtoRespose>consultaId(@PathVariable Long id) {
         return ResponseEntity.ok(trabajadorServices.buscarPorId(id));
     }
-    
+
     @PostMapping ("/buscar")
     public ResponseEntity<TrabajadorDtoRespose>consultaId(@RequestBody TrabajadorDto dto){
         TrabajadorDtoRespose encontrado = trabajadorServices.buscarPorId(dto.getId());

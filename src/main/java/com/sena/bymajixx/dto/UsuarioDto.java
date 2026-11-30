@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -48,14 +47,10 @@ public class UsuarioDto {
     @Pattern (regexp ="^[0-9 + \\ -]+$")
     private String tele;
 
+    @NotBlank (message ="El barrio no puede estar vacio")
+    @Size (min = 2, max = 50, message = " El barrio debe tener 2 y 50 caracteres")
+    private String barri;
 
-    //tipoDoc no puede ser nulo
-    @NotNull (message = "El tipo de documento es obligatorio")
-    private Byte tipoDoc;
-
-    //numDoc no puede ser nulo y debe ser positivo
-    @NotNull (message = "El tipo de documento es obligatorio")
-    private  Byte numDoc;
 
     //credenciales para el registro
     @NotBlank (message = "El nombre de usuarios es obligatorio")
