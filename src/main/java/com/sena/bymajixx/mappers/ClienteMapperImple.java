@@ -23,8 +23,11 @@ public class ClienteMapperImple implements ClienteMapper {
         .ubic(cliente.getUbi())
         .tele(cliente.getTel())
         .corre(cliente.getCorr())
+        //Ubicacion
         .locali(cliente.getLocal())
+        /*.barrio(cliente.getBarrio()) */
 
+        //Atributos de ClienteDtoResponsety
         .tipCli(cliente.getTipoCliente().getId())
         .puntos(cliente.getPuntos())
         .alerg(cliente.getAler())
@@ -35,6 +38,8 @@ public class ClienteMapperImple implements ClienteMapper {
 
     @Override 
     public Cliente toEntidad( ClienteDto clienteDto) {
+
+    //Este es para validar que tenga datos
     if (clienteDto == null) {
             return null;
             
@@ -49,7 +54,13 @@ public class ClienteMapperImple implements ClienteMapper {
         .local(clienteDto.getLocali())
         .corr(clienteDto.getCorre())
 
-        .puntos(0)
+        //Atributos de ClienteDto
+        .tipoCliente (null)//se establece null, ya que se asignará posteriormente en el servicio
+        /* .localidad(null)*/
+        
+        // No es necesario mapear tipo de cliente porque
+        // tiene relacion con la entidad TiposCliente
+        .puntos(0) // Inicializa los puntos en 0 al crear un nuevo cliente
         .aler(clienteDto.getAlerg())
         .build();
     }
