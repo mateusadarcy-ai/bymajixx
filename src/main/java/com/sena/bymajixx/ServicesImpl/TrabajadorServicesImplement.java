@@ -10,6 +10,7 @@ import com.sena.bymajixx.dto.TrabajadorDtoRespose;
 import com.sena.bymajixx.mappers.TrabajadorMapper;
 import com.sena.bymajixx.models.TiposTrabajador;
 import com.sena.bymajixx.models.Trabajador;
+import com.sena.bymajixx.models.auth.Rol;
 import com.sena.bymajixx.repositoryes.TipoTrabajadorRepository;
 import com.sena.bymajixx.repositoryes.TrabajadorRepository;
 import com.sena.bymajixx.services.TrabajadorServices;
@@ -82,5 +83,21 @@ public class TrabajadorServicesImplement implements TrabajadorServices {
         .orElseThrow(()-> new RuntimeException("no se encuentra trabajado con id:" + id));
         trabajadorRepository.delete(trabajador);
         return "trabajador eliminado correctamente";
-    }
+    }/* 
+    TiposTrabajador tipTrab = TrabajadorDto.getTipTrab();
+    if (rol == null){
+        throw new EntityNotFoundException(
+            "el cargo no tiene un rol asignado"
+        );
+
+    } */
+
+
+        Trabajador trabajador = trabajadorMapper.convertToEntity(t);
+        trabajador.setId(null);
+        trabajador.setTipTrab(tipTrap);
+        trabajador.setSueldo(trabajadorDto.getSueldo());
+
 }
+
+
