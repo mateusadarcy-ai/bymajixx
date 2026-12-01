@@ -56,11 +56,11 @@ public class ClienteServicesImplement implements ClienteServices {
         TiposCliente tipo = tipoClienteRepository.findById(clienteDto.getTipCli())
                 .orElseThrow(() -> new EntityNotFoundException("Tipo de cliente no encontrado"));
 
-        /*
-         * // validar localidad
-         * Localidad localidad = localidadRepository.findById(clienteDto.getLocali())
-         * .orElseThrow(()-> new EntityNotFoundException("Localidad no encontrada"));
-         */
+        
+        // validar localidad
+        Localidad localidad = localidadRepository.findById(clienteDto.getLocali())
+        .orElseThrow(()-> new EntityNotFoundException("Localidad no encontrada"));
+         
 
         // convierte el dto a entidad
         Cliente cliente = clienteMapper.toEntidad(clienteDto);
@@ -154,19 +154,12 @@ public class ClienteServicesImplement implements ClienteServices {
         Cliente clienteEncontrado = clienteRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("No se encontro cliente con ID:" + id));
 
-        /*
-         * //validar ciudad, ni no existe, lanzar excepcion
-         * Localidad localidad = localidadRepository.findById(clienteDto.getLocali())
-         * .orElseThrow(()-> new EntityNotFoundException("Localidad no encontrada"));
-         */
-
-        /*
-         * //vlidar tipo de Cliente, si no existe, lanzar excepcion
-         * TiposCliente tiposCliente =
-         * tipoClienteRepository.findById(clienteDto.getTipCli())
-         * .orElseThrow(()->new
-         * EntityNotFoundException("Tipo de cliente no encontrado"));
-         */
+        
+          //vlidar tipo de Cliente, si no existe, lanzar excepcion
+         TiposCliente tiposCliente = tipoClienteRepository.findById(dto.getTipCli())
+          .orElseThrow(()->new
+         EntityNotFoundException("Tipo de cliente no encontrado"));
+         
 
         // Actualizar datos
         // Actualizar los atributos del cliente existente con los valores del DTO
@@ -179,7 +172,7 @@ public class ClienteServicesImplement implements ClienteServices {
         clienteEncontrado.setApe(dto.getApell());
         clienteEncontrado.setCorr(dto.getCorre());
         clienteEncontrado.setLocal(dto.getLocali());
-        clienteEncontrado.setUbi(dto.getUbic());
+        clienteEncontrado.setBarr(dto.getBarri());
         clienteEncontrado.setTel(dto.getTele());
 
         // atributos propios de cliente

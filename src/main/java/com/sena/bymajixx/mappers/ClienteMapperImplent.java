@@ -7,7 +7,7 @@ import com.sena.bymajixx.dto.ClienteDtoResponsety;
 import com.sena.bymajixx.models.Cliente;
 
 @Component
-public class ClienteMapperImple implements ClienteMapper {
+public class ClienteMapperImplent implements ClienteMapper {
 
     @Override
     public  ClienteDtoResponsety toDto (Cliente cliente) {
@@ -20,12 +20,11 @@ public class ClienteMapperImple implements ClienteMapper {
         .id(cliente.getId())
         .nomb(cliente.getNom())
         .apell(cliente.getApe())
-        .ubic(cliente.getUbi())
         .tele(cliente.getTel())
         .corre(cliente.getCorr())
         //Ubicacion
         .locali(cliente.getLocal())
-        /*.barrio(cliente.getBarrio()) */
+        .barri(cliente.getBarr()) 
 
         //Atributos de ClienteDtoResponsety
         .tipCli(cliente.getTipoCliente().getId())
@@ -49,14 +48,14 @@ public class ClienteMapperImple implements ClienteMapper {
         .id(clienteDto.getId())
         .nom(clienteDto.getNomb())
         .ape(clienteDto.getApell())
-        .ubi(clienteDto.getUbic())
         .tel(clienteDto.getTele())
         .local(clienteDto.getLocali())
         .corr(clienteDto.getCorre())
+        .barr(clienteDto.getBarri())
 
         //Atributos de ClienteDto
         .tipoCliente (null)//se establece null, ya que se asignará posteriormente en el servicio
-        /* .localidad(null)*/
+    
         
         // No es necesario mapear tipo de cliente porque
         // tiene relacion con la entidad TiposCliente
@@ -64,4 +63,5 @@ public class ClienteMapperImple implements ClienteMapper {
         .aler(clienteDto.getAlerg())
         .build();
     }
+
 }
