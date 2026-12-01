@@ -37,18 +37,15 @@ public class UsuarioDto {
     )
     private String corre;
 
-    @Size (min = 5, max = 120, message = "La ubicacion debe de tener entre 5 y 120 caracteres")
-    private String ubic;
-
     @NotBlank (message = "La localidad no puede estar vacia")
-    @Size (min =2, max = 30, message = " La localidad debe de tener entre 2 y 30 caracteres")
+    @Size (min =2, max = 30, message = " Las localidades debe de tener entre 2 y 30 caracteres")
     private String locali;
 
     @Pattern (regexp ="^[0-9 + \\ -]+$")
     private String tele;
 
-    @NotBlank (message ="El barrio no puede estar vacio")
-    @Size (min = 2, max = 50, message = " El barrio debe tener 2 y 50 caracteres")
+    @NotBlank (message ="Los barrios no puede estar vacio")
+    @Size (min = 2, max = 50, message = " los barrios debe tener 2 y 50 caracteres")
     private String barri;
 
 
