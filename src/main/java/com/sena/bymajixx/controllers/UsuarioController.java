@@ -79,9 +79,9 @@ public class UsuarioController {
     }
     //Eliminar usuario
     @DeleteMapping ("/{id}")
-    public ResponseEntity<String> eliminar(@PathVariable Long id){
-        String mensaje = usuarioServices.eliminar(id);
-        return ResponseEntity.ok(mensaje);
+    public ResponseEntity<Void> eliminar(@PathVariable Long id){
+        usuarioServices.cambioestado(id);
+        return  ResponseEntity.noContent().build();
     }
 
 }

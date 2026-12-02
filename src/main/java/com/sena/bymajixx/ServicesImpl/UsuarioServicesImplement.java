@@ -71,7 +71,7 @@ public class UsuarioServicesImplement implements UsuarioServices {
     //Eliminar usuario
     @Override
     @Transactional
-    public String eliminar (Long id) {
+    public void  cambioestado (Long id) {
 
         if (! usuarioRepository.existsById(id)) {
             throw new EntityNotFoundException(
