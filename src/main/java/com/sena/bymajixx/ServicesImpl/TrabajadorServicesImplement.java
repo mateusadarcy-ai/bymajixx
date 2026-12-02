@@ -63,7 +63,7 @@ public class TrabajadorServicesImplement implements TrabajadorServices {
         trabajadorencontrado.setCorr(trabajadorDto.getCorre());
         trabajadorencontrado.setTel(trabajadorDto.getTele());
         trabajadorencontrado.setLocal(trabajadorDto.getLocali());
-        trabajadorencontrado.setUbi(trabajadorDto.getUbic());
+        trabajadorencontrado.setBarr(trabajadorDto.getBarri());
         trabajadorencontrado.setTiposTrabajador(tipoTrabajadorRepository.findById(trabajadorDto.getTipTrab())
                             .orElseThrow(() -> new EntityNotFoundException("No se encuentra tipo de Trabajador")));
 
@@ -83,21 +83,7 @@ public class TrabajadorServicesImplement implements TrabajadorServices {
         .orElseThrow(()-> new RuntimeException("no se encuentra trabajado con id:" + id));
         trabajadorRepository.delete(trabajador);
         return "trabajador eliminado correctamente";
-    }/* 
-    TiposTrabajador tipTrab = TrabajadorDto.getTipTrab();
-    if (rol == null){
-        throw new EntityNotFoundException(
-            "el cargo no tiene un rol asignado"
-        );
-
-    } */
-
-
-        Trabajador trabajador = trabajadorMapper.convertToEntity(t);
-        trabajador.setId(null);
-        trabajador.setTipTrab(tipTrap);
-        trabajador.setSueldo(trabajadorDto.getSueldo());
-
+    }
 }
 
 
