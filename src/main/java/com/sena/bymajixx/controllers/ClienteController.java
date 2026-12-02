@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sena.bymajixx.dto.ClienteDto;
 import com.sena.bymajixx.dto.ClienteDtoResponsety;
+import com.sena.bymajixx.exceptions.ApiErrorResponse;
 import com.sena.bymajixx.services.ClienteServices;
 
 import io.swagger.v3.oas.annotations.Operation;
