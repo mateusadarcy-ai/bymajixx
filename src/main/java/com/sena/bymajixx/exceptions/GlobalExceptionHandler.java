@@ -70,9 +70,7 @@ public class GlobalExceptionHandler {
                                 request);
         }
 
-        // ==================================================
         // 3. EXCEPCIONES PERSONALIZADAS ANIDADAS
-        // ==================================================
 
         // Incumplimiento de una regla de negocio
         @ExceptionHandler(ReglaNegocioException.class)

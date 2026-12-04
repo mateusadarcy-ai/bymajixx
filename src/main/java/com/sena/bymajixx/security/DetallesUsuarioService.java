@@ -16,12 +16,12 @@ public class DetallesUsuarioService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) {
-        UsuarioAuth usuarioAuth = usuarioAuthRepository.findByUsername(username)
+        UsuarioAuth usuarioAuth = usuarioAuthRepository.findByUser(username)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado con username: " + username));
 
         return User.builder()
-                .username(usuarioAuth.getUsername())
-                .password(usuarioAuth.getPassword())
+                .username(usuarioAuth.getUser())
+                .password(usuarioAuth.getPass())
                 
                 .build();
     }
