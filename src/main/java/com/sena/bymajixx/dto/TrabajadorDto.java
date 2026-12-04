@@ -11,8 +11,11 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor 
 @SuperBuilder 
 public class TrabajadorDto extends UsuarioDto{
+
+
     private Byte tipTrab;
     private Integer salario;
     private String estado;
     private String turno;
+
 }

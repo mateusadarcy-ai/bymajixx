@@ -20,6 +20,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 public class TiposTrabajador {
+    
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Byte id;
