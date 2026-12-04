@@ -33,9 +33,6 @@ public class TrabajadorServicesImplement implements TrabajadorServices {
 
     private final UsuarioAuthRepository usuarioAuthRepository;
 
-
-    
-
     @Override 
     @Transactional
 
