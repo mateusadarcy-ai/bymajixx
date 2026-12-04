@@ -19,5 +19,5 @@ public interface ClienteServices {
     ClienteDtoResponsety actualizar(Long id, ClienteDto dto);
 
     //Eliminar un cliente por su ID
-    String eliminar(Long id);
+    Void eliminar(Long id);
 }
