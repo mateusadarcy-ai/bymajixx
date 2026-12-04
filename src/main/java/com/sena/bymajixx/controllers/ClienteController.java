@@ -202,8 +202,8 @@ public class ClienteController {
             @ApiResponse(responseCode = "500", description = "Error interno del servidor")
     })
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> eliminar(@PathVariable Long id) {
-        String mensaje = clienteServices.eliminar(id);
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        Void mensaje = clienteServices.eliminar(id);
         return ResponseEntity.ok(mensaje);
     }
     
