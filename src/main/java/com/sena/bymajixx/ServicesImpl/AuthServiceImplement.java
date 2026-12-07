@@ -14,22 +14,27 @@ import com.sena.bymajixx.dto.auth.LoginResponseDto;
 import com.sena.bymajixx.models.Usuario;
 import com.sena.bymajixx.models.auth.UsuarioAuth;
 import com.sena.bymajixx.repositoryes.UsuarioAuthRepository;
+import com.sena.bymajixx.security.JwtService;
 import com.sena.bymajixx.services.AuthService;
+import com.sena.bymajixx.services.IntentosLoginServices;
 
-@Service 
+import lombok.RequiredArgsConstructor;
+
+
+@Service
+@RequiredArgsConstructor 
 public class AuthServiceImplement implements AuthService {
 
-// Administrador de autenticación de Spring Security
-private final AuthenticationManager authenticationManager;
+ private final AuthenticationManager authenticationManager ;
 
-// Repositorio de cuentas de usuario
-private final UsuarioAuthRepository usuarioAuthRepository;
+        // Repositorio de cuentas de usuario
+        private final UsuarioAuthRepository usuarioAuthRepository;
 
-// Servicio encargado de generar tokens JWT
-private final JwtService jwtService;
+        // Servicio encargado de generar tokens JWT
+        private final JwtService jwtService;
 
-// Servicio encargado de gestionar los intentos fallidos
-private final IntentosLoginService intentosLoginService;
+        // Servicio encargado de gestionar los intentos fallidos
+        private final IntentosLoginServices intentosLoginService;
 
 @Override
 public LoginResponseDto login(LoginRequestDto dto) {
