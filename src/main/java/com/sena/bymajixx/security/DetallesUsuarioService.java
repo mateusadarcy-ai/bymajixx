@@ -34,7 +34,7 @@ public class DetallesUsuarioService implements UserDetailsService {
                     .distinct()
                     .toArray(String[]::new);
 
-            boolean cuentaBloqueada = !usuarioAuth.getBloqueadoHasta() !=null && usuarioAuth.getBloqueadoHasta().isAfter(LocalDateTime.now());
+            boolean cuentaBloqueada = usuarioAuth.getBloqueadoHasta() !=null && usuarioAuth.getBloqueadoHasta().isAfter(LocalDateTime.now());
                     return User.builder()
                     .username(usuarioAuth.getUser())
                     .password(usuarioAuth.getPass())
