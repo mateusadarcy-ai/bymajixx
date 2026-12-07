@@ -10,20 +10,20 @@ import com.sena.bymajixx.models.auth.UsuarioAuthRol;
 public interface UsuarioAuthRolRepository extends JpaRepository<UsuarioAuthRol, Long>{
 
     //Consultar todas las asignaciones de roles de un usuario
-    List<UsuarioAuthRol> findByUsuarioAuth_Id(
-            Long usuarioAuthId);
+List<UsuarioAuthRol> findByUsuarioAuth_Id(
+         Long usuarioAuthId);
 
     // Consultar únicamente las asignaciones activas
-    List<UsuarioAuthRol> findByUsuarioAuth_IdAndActivoTrue(
+List<UsuarioAuthRol> findByUsuarioAuth_IdAndActivoTrue(
             Long usuarioAuthId);
 
     // Verificar si un usuario tiene un rol activo
-    boolean existsByUsuarioAuth_IdAndRol_IdAndActivoTrue(
+boolean existsByUsuarioAuth_IdAndRol_IdAndActivoTrue(
             Long usuarioAuthId,
             Byte rolId);
 
     // Buscar una asignación activa específica
-    Optional<UsuarioAuthRol> findByUsuarioAuth_IdAndRol_IdAndActivoTrue(
+Optional<UsuarioAuthRol> findByUsuarioAuth_IdAndRol_IdAndActivoTrue(
             Long usuarioAuthId,
             Byte rolId);
 
