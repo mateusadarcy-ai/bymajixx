@@ -15,7 +15,7 @@ import lombok.Value;
 
 @Service 
 @RequiredArgsConstructor 
-public class IntentosLoginServicesImplement implements IntentosLoginService {
+public class IntentosLoginServicesImplement implements IntentosLoginServices {
 
     private final IntentosLoginRepository intentosLoginRepository;
 
