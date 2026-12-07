@@ -5,12 +5,16 @@ import java.util.List;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.sena.bymajixx.dto.auth.LoginRequestDto;
+import com.sena.bymajixx.dto.auth.LoginResponseDto;
 import com.sena.bymajixx.models.Usuario;
 import com.sena.bymajixx.models.auth.UsuarioAuth;
 import com.sena.bymajixx.repositoryes.UsuarioAuthRepository;
+import com.sena.bymajixx.services.AuthService;
 
 @Service 
 public class AuthServiceImplement implements AuthService {
