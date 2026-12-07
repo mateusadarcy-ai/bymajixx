@@ -19,7 +19,7 @@ import jakarta.servlet.http.HttpServletRequest;
 public class GlobalExceptionHandler {
 
 
-    @ExceptionHandler(EntityNotFoundException.class)
+@ExceptionHandler(EntityNotFoundException.class)
         public ResponseEntity<ApiErrorResponse> manejarRecursoNoEncontrado(
                         EntityNotFoundException ex,
                         HttpServletRequest request) {
