@@ -2,22 +2,25 @@ package com.sena.bymajixx.ServicesImpl;
 
 import java.time.LocalDateTime;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.LockedException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sena.bymajixx.models.auth.UsuarioAuth;
+import com.sena.bymajixx.repositoryes.UsuarioAuthRepository;
+import com.sena.bymajixx.services.IntentosLoginServices;
 
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 
 @Service 
 @RequiredArgsConstructor 
-public class IntentosLoginServicesImplement implements IntentosLoginServices {
+public class IntentosLoginServiceImplement implements IntentosLoginServices {
 
-    private final IntentosLoginRepository intentosLoginRepository;
+    private final UsuarioAuthRepository usuarioAuthRepository;
 
     // Número máximo de intentos permitidos
     @Value("${security.auth.max-attempts}")
@@ -27,8 +30,8 @@ public class IntentosLoginServicesImplement implements IntentosLoginServices {
     @Value("${security.auth.lock-duration}")
     private long duracionBloqueo;
 
-    // 1. REGISTRAR INTENTO FALLIDO
-
+// 1. REGISTRAR INTENTO FALLIDO
+    
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void registrarIntentoFallido(String username) {
@@ -84,7 +87,6 @@ public class IntentosLoginServicesImplement implements IntentosLoginServices {
         usuarioAuthRepository.save(usuario);
     }
 
-
 // 2. REINICIAR INTENTOS
 
     @Override
@@ -122,5 +124,4 @@ public class IntentosLoginServicesImplement implements IntentosLoginServices {
         // Persistir los cambios
         usuarioAuthRepository.save(usuario);
     }
-
 }
