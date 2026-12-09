@@ -73,13 +73,13 @@ public class BarrioController {
             @ApiResponse(responseCode = "404", description = "Localidad no encontrada"),
             @ApiResponse(responseCode = "500", description = "Error interno del servidor")
     })
-    
-    @GetMapping("/localidad/{codigo}")
-    public ResponseEntity<List<BarrioDto>> buscarPorLocalidad(
+
+@GetMapping("/localidad/{codigo}")
+public ResponseEntity<List<BarrioDto>> buscarPorLocalidad(
 
             @Parameter(description = "Código de la localidad", example = "25") @PathVariable("codigo") String codigo) {
 
         return ResponseEntity.ok(
                 barrioServices.buscarPorLocalidad(codigo));
-    }
+}
 }
