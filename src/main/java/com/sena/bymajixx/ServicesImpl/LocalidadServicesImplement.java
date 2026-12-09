@@ -22,7 +22,7 @@ public class LocalidadServicesImplement implements LocalidadServices {
         @Override
         public List<LocalidadDto> listarTodos () {
 
-            return LocalidadRepository
+            return localidadRepository
             .findAllByOrderByNombreAsc()
             .stream()
             .map(localidad -> convertirDto(localidad))
@@ -52,7 +52,7 @@ public class LocalidadServicesImplement implements LocalidadServices {
 
                 return new  LocalidadDto(
                     localidad.getCodigo(),
-                    localidad.getNombres());
+                    localidad.getNombre());
             }
     }
 
