@@ -9,13 +9,11 @@ import com.sena.bymajixx.exceptions.RecursoNoEncontradoException;
 import com.sena.bymajixx.models.Localidad;
 import com.sena.bymajixx.repositoryes.LocalidadRepository;
 import com.sena.bymajixx.services.LocalidadServices;
-
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@org.springframework.transaction.annotation.Transactional (readOnly = true)
 public class LocalidadServicesImplement implements LocalidadServices {
 
         //repositorio encargado de consultar las localidades
@@ -24,10 +22,10 @@ public class LocalidadServicesImplement implements LocalidadServices {
         @Override
         public List<LocalidadDto> listarTodos () {
 
-            return localidadRepository
+            return LocalidadRepository
             .findAllByOrderByNombreAsc()
             .stream()
-            .map(localidades -> convertirDto(localidad))
+            .map(localidad -> convertirDto(localidad))
             .toList();
         }
 
