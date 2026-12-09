@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import com.sena.bymajixx.models.auth.UsuarioAuth;
 import com.sena.bymajixx.repositoryes.UsuarioAuthRepository;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service 
@@ -21,10 +20,10 @@ public class DetallesUsuarioService implements UserDetailsService {
     private final UsuarioAuthRepository usuarioAuthRepository;
 
     @Override
-    @Transactional (readOnly = true)
+    @org.springframework.transaction.annotation.Transactional (readOnly = true)
     public UserDetails loadUserByUsername(String username)
         throws UsernameNotFoundException{
-            UsuarioAuth usuarioAuth = usuarioAuthRepository.findByUserWithRolesAndUsuarios(username)
+            UsuarioAuth usuarioAuth = usuarioAuthRepository.findByUser(username)
             .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " ));
 
                 String[] roles = usuarioAuth.getRoles().stream()

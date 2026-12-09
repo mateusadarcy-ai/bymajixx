@@ -1,7 +1,6 @@
 package com.sena.bymajixx.security;
 
 import java.io.IOException;
-import java.net.http.HttpHeaders;
 import java.time.LocalDateTime;
 
 import org.springframework.http.HttpStatus;
