@@ -22,7 +22,7 @@ public class LocalidadServicesImplement implements LocalidadServices {
         private final LocalidadRepository localidadRepository;
 
         @Override
-        public List<localidadRepository> listarTodos () {
+        public List<LocalidadDto> listarTodos () {
 
             return localidadRepository
             .findAllByOrderByNombreAsc()
@@ -47,7 +47,7 @@ public class LocalidadServicesImplement implements LocalidadServices {
 
         }
 
-        3. Pasar entidad a DTO
+        //3. Pasar entidad a DTO
 
         private LocalidadDto convertirDto(
             Localidad localidad) {

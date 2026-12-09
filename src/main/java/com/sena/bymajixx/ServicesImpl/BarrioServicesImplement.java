@@ -32,10 +32,10 @@ public class BarrioServicesImplement implements BarrioServices {
     public List<BarrioDto> listarTodas() {
 
         return BarrioRepository
-                .findAllByOrderByNombreAsc()
-                .stream()
-                .map(barrio -> convertirDto (barrio))
-                .toList();
+            .findByLocalidadCodigoOrderByNombreAsc()
+            .stream()
+            .map(barrio -> convertirDto (barrio))
+            .toList();
     }
 
     // 2. CONSULTAR BARRIO POR CÓDIGO
@@ -80,7 +80,7 @@ public class BarrioServicesImplement implements BarrioServices {
         return new BarrioDto(
                 barrio.getCodigo(),
                 barrio.getNombre(),
-                barrio.getLocalidad().getCodigo());
+                barrio.getlocalidad().getCodigo());
     }
 }
 

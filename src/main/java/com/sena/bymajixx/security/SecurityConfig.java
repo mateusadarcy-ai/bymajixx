@@ -177,14 +177,14 @@ public class SecurityConfig {
             //DEMAS SOLICITUDES
 
         .anyRequest()
-        .denyAll())
+        .denyAll()
 
           // Registrar nuestro filtro JWT
         .addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
 
-        2. PROVEEDOR DE AuthenticationConfiguration
+        //2. PROVEEDOR DE AuthenticationConfiguration
 
         @Bean
         public DaoAuthenticationProvider authenticationProvider(){
@@ -198,14 +198,14 @@ public class SecurityConfig {
                 return provider;
         }
 
-    3. ADMINISTRADOR DE AUTENTICACION
+    //3. ADMINISTRADOR DE AUTENTICACION
 
     @Bean
     public AuthenticationManager authenticationManager(){
 
         return new ProviderManager(authenticationProvider());
 
-    4.CONFIGURACION DE CORS 
+    //4.CONFIGURACION DE CORS
 
     @Bean
 
@@ -274,4 +274,5 @@ public class SecurityConfig {
 
 
     }
-}
+
+
