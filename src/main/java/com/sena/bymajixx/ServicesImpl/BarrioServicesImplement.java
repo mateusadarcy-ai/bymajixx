@@ -10,13 +10,11 @@ import com.sena.bymajixx.models.Barrio;
 import com.sena.bymajixx.repositoryes.BarrioRepository;
 import com.sena.bymajixx.repositoryes.LocalidadRepository;
 import com.sena.bymajixx.services.BarrioServices;
-
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@org.springframework.transaction.annotation.Transactional (readOnly = true)
 
 public class BarrioServicesImplement implements BarrioServices {
 
@@ -31,8 +29,9 @@ public class BarrioServicesImplement implements BarrioServices {
     @Override
     public List<BarrioDto> listarTodas() {
 
-        return BarrioRepository
-            .findByLocalidadCodigoOrderByNombreAsc()
+        return barrioRepository
+
+            .findAllByOrderByNombreAsc()
             .stream()
             .map(barrio -> convertirDto (barrio))
             .toList();
@@ -48,7 +47,7 @@ public class BarrioServicesImplement implements BarrioServices {
         Barrio barrio = barrioRepository
                 .findById(codigo)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "Barrio no encontrado: " + codigo));
+                    "Barrio no encontrado: " + codigo));
 
         // Retornar la información mediante un DTO
         return convertirDto(barrio);
@@ -79,8 +78,7 @@ public class BarrioServicesImplement implements BarrioServices {
 
         return new BarrioDto(
                 barrio.getCodigo(),
-                barrio.getNombre(),
-                barrio.getlocalidad().getCodigo());
+                barrio.getNombre());
     }
 }
 
