@@ -78,7 +78,8 @@ public class BarrioServicesImplement implements BarrioServices {
 
         return new BarrioDto(
                 barrio.getCodigo(),
-                barrio.getNombre());
+                barrio.getNombre(),
+                barrio.getLocalidad().getCodigo());
     }
 }
 

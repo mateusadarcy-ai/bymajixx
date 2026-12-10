@@ -12,4 +12,7 @@ public class BarrioDto {
 
     // Nombre del barrio
     private String nombre;
+
+    // Código de la localidad a la que pertenece
+    private String codigoLocalidad;
 }

@@ -6,6 +6,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -29,6 +30,8 @@ public class Barrio {
     @Column(name = "nombre", nullable = false, length = 80)
     private String nombre;
 
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "codigo_localidad")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "localidad_codigo", nullable = false)
     private Localidad localidad;
