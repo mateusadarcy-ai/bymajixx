@@ -1,4 +1,4 @@
-// Cambia esta ruta por la de tu controlador
+
 const API = "/api/citas";
 
 const tbody = document.querySelector("#tabla tbody");
@@ -14,10 +14,10 @@ function aviso(texto, tipo = "ok") {
   setTimeout(() => { mensaje.textContent = ""; }, 4000);
 }
 
-function formatearFecha(valor) {
-  if (!valor) return "";
-  const d = new Date(valor);
-  if (isNaN(d)) return valor;
+function formatearFecha(fecha, hora) {
+  if (!fecha) return "";
+  const d = new Date(fecha + "T" + (hora || "00:00"));
+  if (isNaN(d)) return fecha;
   return d.toLocaleString("es-CO", {
     day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
   });
@@ -32,12 +32,13 @@ async function cargar() {
     vacio.classList.toggle("oculto", datos.length > 0);
 
     datos.forEach(c => {
+      const cliente = c.cliente ?? {};
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${c.nombre ?? ""}</td>
-        <td><span class="etiqueta">${c.servicio ?? ""}</span></td>
-        <td>${formatearFecha(c.fecha)}</td>
-        <td>${c.barrio ?? ""}</td>
+        <td>${cliente.nombre ?? ""} ${cliente.apellido ?? ""}</td>
+        <td><span class="etiqueta">${c.tipoServicio ?? ""}</span></td>
+        <td>${formatearFecha(c.fecha, c.hora)}</td>
+        <td>${cliente.barrio ?? ""}</td>
         <td>
           <button class="mini editar" data-editar='${JSON.stringify(c).replace(/'/g, "&#39;")}'>Editar</button>
           <button class="mini" data-borrar="${c.id}">Eliminar</button>
@@ -55,6 +56,23 @@ form.addEventListener("submit", async e => {
   const id = datos.id;
   delete datos.id;
 
+  // El backend espera el cliente anidado, no los campos sueltos
+  const cuerpo = {
+    fecha: datos.fecha,
+    hora: datos.hora,
+    domicilio: datos.domicilio,
+    tipoServicio: datos.tipoServicio,
+    observaciones: datos.observaciones,
+    cliente: {
+      nombre: datos.nombre,
+      apellido: datos.apellido,
+      correo: datos.correo,
+      telefono: datos.telefono,
+      localidad: datos.localidad,
+      barrio: datos.barrio
+    }
+  };
+
   const url = id ? `${API}/${id}` : API;
   const metodo = id ? "PUT" : "POST";
 
@@ -62,7 +80,7 @@ form.addEventListener("submit", async e => {
     const res = await fetch(url, {
       method: metodo,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(datos)
+      body: JSON.stringify(cuerpo)
     });
     if (!res.ok) throw new Error("Error " + res.status);
     aviso(id ? "Cita actualizada" : "Cita agendada");
@@ -79,11 +97,20 @@ tbody.addEventListener("click", async e => {
 
   if (btnEditar) {
     const c = JSON.parse(btnEditar.dataset.editar);
+    const cliente = c.cliente ?? {};
     form.id.value = c.id;
-    form.nombre.value = c.nombre ?? "";
-    form.servicio.value = c.servicio ?? "";
-    form.fecha.value = c.fecha ? c.fecha.slice(0, 16) : "";
-    form.barrio.value = c.barrio ?? "";
+    form.nombre.value = cliente.nombre ?? "";
+    form.apellido.value = cliente.apellido ?? "";
+    form.correo.value = cliente.correo ?? "";
+    form.telefono.value = cliente.telefono ?? "";
+    form.tipoServicio.value = c.tipoServicio ?? "";
+    form.tecnica.value = c.tipoServicio ?? "";
+    form.fecha.value = c.fecha ?? "";
+    form.hora.value = c.hora ?? "";
+    form.localidad.value = cliente.localidad ?? "";
+    form.barrio.value = cliente.barrio ?? "";
+    form.domicilio.value = c.domicilio ?? "";
+    form.observaciones.value = c.observaciones ?? "";
     tituloForm.textContent = "Editar cita";
     btnCancelar.classList.remove("oculto");
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
@@ -112,4 +139,3 @@ function resetForm() {
 btnCancelar.addEventListener("click", resetForm);
 
 cargar();
-
