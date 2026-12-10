@@ -32,5 +32,7 @@ public class Barrio {
 
     @ManyToOne (fetch = FetchType.LAZY)
     @JoinColumn (name = "codigo_localidad")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "localidad_codigo", nullable = false)
     private Localidad localidad;
 }
