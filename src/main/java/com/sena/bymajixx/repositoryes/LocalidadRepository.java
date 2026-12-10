@@ -8,6 +8,6 @@ import com.sena.bymajixx.models.Localidad;
 
 public interface LocalidadRepository extends JpaRepository<Localidad, String> {
 
-    List<Localidad> findAllByOrderByNombreAsc(String codigo);
+    List<Localidad> findAllByOrderByNombreAsc();
 
 }
