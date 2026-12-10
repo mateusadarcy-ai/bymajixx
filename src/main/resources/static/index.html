@@ -1,68 +1,58 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bymajixx · Citas a domicilio</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header>
-    <h1>Bymajixx</h1>
-    <p>Manicure, lashista y corte a domicilio</p>
-  </header>
+<form id="form">
+  <input type="hidden" id="id" name="id">
 
-  <main>
-    <section class="card">
-      <h2>Citas agendadas</h2>
-      <div class="tabla-scroll">
-        <table id="tabla">
-          <thead>
-            <tr>
-              <th>Clienta</th>
-              <th>Servicio</th>
-              <th>Fecha</th>
-              <th>Barrio</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p id="vacio" class="vacio">No hay citas agendadas todavía.</p>
-    </section>
+  <label>Nombre
+    <input name="nombre" required>
+  </label>
+  <label>Apellido
+    <input name="apellido" required>
+  </label>
+  <label>Correo
+    <input type="email" name="correo" required>
+  </label>
+  <label>Teléfono
+    <input name="telefono" required>
+  </label>
 
-    <section class="card">
-      <h2 id="tituloForm">Nueva cita</h2>
-      <form id="form">
-        <input type="hidden" id="id" name="id">
-        <label>Nombre de la clienta
-          <input name="nombre" required>
-        </label>
-        <label>Servicio
-          <select name="servicio" required>
-            <option value="">Selecciona…</option>
-            <option value="Manicure">Manicure</option>
-            <option value="Lashista">Lashista</option>
-            <option value="Corte">Corte</option>
-          </select>
-        </label>
-        <label>Fecha y hora
-          <input type="datetime-local" name="fecha" required>
-        </label>
-        <label>Barrio
-          <input name="barrio" required>
-        </label>
-        <div class="acciones">
-          <button type="submit">Guardar</button>
-          <button type="button" id="cancelar" class="secundario oculto">Cancelar</button>
-        </div>
-      </form>
-      <p id="mensaje" class="mensaje"></p>
-    </section>
-  </main>
+  <label>Tipo de servicio
+    <select name="tipoServicio" required>
+      <option value="">Selecciona…</option>
+      <option value="Manicure">Manicure</option>
+      <option value="Lashista">Lashista</option>
+      <option value="Corte">Corte</option>
+    </select>
+  </label>
+  <label>Técnica
+    <select name="tecnica" required>
+      <option value="">Selecciona…</option>
+      <option value="Manicure">Manicure</option>
+      <option value="Lashista">Lashista</option>
+      <option value="Corte">Corte</option>
+    </select>
+  </label>
 
-  <script src="app.js"></script>
-</body>
-</html>
+  <label>Fecha
+    <input type="date" name="fecha" required>
+  </label>
+  <label>Hora
+    <input type="time" name="hora" required>
+  </label>
 
+  <label>Localidad
+    <input name="localidad" required>
+  </label>
+  <label>Barrio
+    <input name="barrio" required>
+  </label>
+  <label>Dirección (domicilio)
+    <input name="domicilio" required>
+  </label>
+  <label>Observaciones
+    <textarea name="observaciones" rows="2"></textarea>
+  </label>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" id="cancelar" class="secundario oculto">Cancelar</button>
+  </div>
+</form>
