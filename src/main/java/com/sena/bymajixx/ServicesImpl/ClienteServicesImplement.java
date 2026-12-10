@@ -143,7 +143,7 @@ public class ClienteServicesImplement implements ClienteServices {
                 // 8. Buscar el rol de cliente en la base de datos para extraer su ID y
                 // asignarlo al usuario creado. Esto asegura que el nuevo cliente tenga los
                 // permisos y accesos correspondientes a su rol en el sistema.
-                Rol rolCliente = rolRepository.findByNombres("ROLE_CLIENTE")
+                Rol rolCliente = rolRepository.findByNombre("ROLE_CLIENTE")
                                 .orElseThrow(() -> new EntityNotFoundException(
                                                 "Rol de cliente no encontrado"));
 
