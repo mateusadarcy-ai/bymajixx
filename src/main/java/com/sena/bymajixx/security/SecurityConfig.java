@@ -41,12 +41,8 @@ public class SecurityConfig {
         // Manejador de errores de autenticación - HTTP 401
         private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
-        // Manejador de errores de autorización - HTTP 403
-        private final JwtAccesDeniedHandler jwtAccessDeniedHandler;
-
-        // ==================================================
-        // 1. CONFIGURACIÓN DE LA CADENA DE SEGURIDAD
-        // ==================================================
+        // Manejador de errores de autorización
+        private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
 
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity http)
@@ -88,7 +84,7 @@ public class SecurityConfig {
                                                 .authenticationEntryPoint(
                                                                 jwtAuthenticationEntryPoint)
 
-                                                .accessDeniedHandler(jwtAccessDeniedHandler))
+        .accessDeniedHandle(jwtAccessDeniedHandler))
 
                                 // Registrar el proveedor de autenticación
                                 .authenticationProvider(authenticationProvider())
@@ -97,7 +93,7 @@ public class SecurityConfig {
                                 // REGLAS DE AUTORIZACIÓN
                                 // ==========================================
 
-                                .authorizeHttpRequests(auth -> auth
+        .authorizeHttpRequests(auth -> auth)
 
                                                 // Permitir el procesamiento interno de errores
                                                 // generados durante la ejecución de la aplicación
@@ -210,8 +206,7 @@ public class SecurityConfig {
                                                 jwtFilter,
                                                 UsernamePasswordAuthenticationFilter.class);
 
-                return http.build();
-        }
+        return http.build();
 
         // PROVEEDOR DE AUTENTICACIÓN
 
@@ -233,9 +228,7 @@ public class SecurityConfig {
         @Bean
         public AuthenticationManager authenticationManager() {
 
-                return new ProviderManager(
-                                authenticationProvider());
-        }
+        return new ProviderManager(authenticationProvider());
 
         // 4. CONFIGURACIÓN DE CORS
 
@@ -298,5 +291,11 @@ public class SecurityConfig {
                 registration.setEnabled(false);
 
                 return registration;
-        }
-}
+
+    }
+
+
+
+    }
+
+
