@@ -27,7 +27,7 @@ public class DetallesUsuarioService implements UserDetailsService {
             .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " ));
 
                 String[] roles = usuarioAuth.getRoles().stream()
-                .filter(asignacion ->asignacion != null 
+                .filter(asignacion ->asignacion != null
                     && asignacion.isActivo())
                     .map(asignacion ->asignacion.getRol().getNombre())
                     .distinct()

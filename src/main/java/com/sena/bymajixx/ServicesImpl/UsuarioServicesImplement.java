@@ -7,8 +7,6 @@ import org.springframework.stereotype.Service;
 import com.sena.bymajixx.dto.UsuarioDto;
 import com.sena.bymajixx.mappers.UsuarioMapper;
 import com.sena.bymajixx.models.Usuario;
-import com.sena.bymajixx.models.auth.UsuarioAuth;
-import com.sena.bymajixx.repositoryes.LocalidadRepository;
 import com.sena.bymajixx.repositoryes.UsuarioRepository;
 import com.sena.bymajixx.services.UsuarioServices;
 
@@ -24,9 +22,7 @@ public class UsuarioServicesImplement implements UsuarioServices {
     //@RequiredArgsConstructor de Lombok
 
     private final UsuarioRepository usuarioRepository;
-    private final UsuarioAuth UsuarioAuthRepository;
     private final UsuarioMapper usuarioMapper;
-    private final LocalidadRepository localidadRepository;
 
     @Override
     public UsuarioDto guardar(UsuarioDto usuarioDto){
