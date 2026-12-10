@@ -8,12 +8,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -21,14 +19,17 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import io.swagger.v3.oas.models.PathItem.HttpMethod;
+import org.springframework.http.HttpMethod;
 import jakarta.servlet.DispatcherType;
+import lombok.RequiredArgsConstructor;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
-     // Servicio encargado de consultar usuarios y roles
+        // Servicio encargado de consultar usuarios y roles
         private final DetallesUsuarioService detallesUsuarioService;
 
         // Componente encargado de verificar las contraseñas
@@ -37,163 +38,184 @@ public class SecurityConfig {
         // Filtro encargado de procesar los JWT
         private final JwtFilter jwtFilter;
 
-        // Manejador de errores de autenticación
+        // Manejador de errores de autenticación - HTTP 401
         private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
         // Manejador de errores de autorización
-        private final JwtAccesDeniedHandler jwtAccessDeniedHandler;
+        private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)throws Exception{
-        http
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http)
+                        throws Exception {
 
-        .cors(cors -> cors .configurationSource(corsConfigurationSource()))
+                http
 
-        .csrf(csrf -> csrf.disable())
+                                // Configuración de CORS
+                                .cors(cors -> cors
+                                                .configurationSource(corsConfigurationSource()))
 
-        //Desactivar CSRF para autenticacion Bearer
-        .csrf(csrf -> csrf.disable())
+                                // Se utilizan expresiones lambda explícitas para
+                                // evitar advertencias asociadas a referencias de métodos
+                                // durante el análisis estático de nulabilidad.
 
-        // Desactivar formulario de inicio de sesión
-        .formLogin(form -> form.disable())
+                                // Desactivar CSRF para autenticación Bearer
+                                .csrf(csrf -> csrf.disable())
 
-         // Desactivar autenticación HTTP
-        .httpBasic(basic -> basic.disable())
+                                // Desactivar formulario de inicio de sesión
+                                .formLogin(form -> form.disable())
 
-        // Desactivar cierre de sesión basado en sesión HTTP
-        .logout(logout -> logout.disable())
+                                // Desactivar autenticación HTTP Basic
+                                .httpBasic(basic -> basic.disable())
 
-        // No utilizar sesiones HTTP para la autenticación
-        .sessionManagement(session -> session
-            .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                                // Desactivar cierre de sesión basado en sesión HTTP
+                                .logout(logout -> logout.disable())
 
-        // Configurar los manejadores de excepciones
-        .exceptionHandling(excepciones -> excepciones
+                                // Desactivar almacenamiento de solicitudes en sesión
+                                .requestCache(cache -> cache.disable())
 
-        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
+                                // No utilizar sesiones HTTP para la autenticación
+                                .sessionManagement(session -> session
+                                                .sessionCreationPolicy(
+                                                                SessionCreationPolicy.STATELESS))
 
-        .accessDeniedHandler(jwtAccessDeniedHandler))
+                                // Configurar los manejadores de excepciones
+                                .exceptionHandling(excepciones -> excepciones
 
-        //Registrar el proveedor de autenticación
-        .authenticationProvider(authenticationProvider())
+                                                .authenticationEntryPoint(
+                                                                jwtAuthenticationEntryPoint)
 
-        //REGLAS DE AUTORIZACION
+        .accessDeniedHandle(jwtAccessDeniedHandler))
+
+                                // Registrar el proveedor de autenticación
+                                .authenticationProvider(authenticationProvider())
+
+                                // ==========================================
+                                // REGLAS DE AUTORIZACIÓN
+                                // ==========================================
 
         .authorizeHttpRequests(auth -> auth)
 
+                                                // Permitir el procesamiento interno de errores
+                                                // generados durante la ejecución de la aplicación
+                                                .dispatcherTypeMatchers(DispatcherType.ERROR)
+                                                .permitAll()
 
-        //Permitir el procesamiento interno de errores
-        .dispatcherTypeMatchers(DispatcherType.ERROR)
-        .permitAll()
+                                                // ----------------------------------
+                                                // DOCUMENTACIÓN SWAGGER
+                                                // ----------------------------------
 
-        //DOCUMENTACION SWAGGER
+                                                .requestMatchers(
+                                                                "/swagger-ui.html",
+                                                                "/swagger-ui/**",
+                                                                "/v3/api-docs",
+                                                                "/v3/api-docs/**",
+                                                                "/v3/api-docs.yaml")
+                                                .permitAll()
 
-        .requestMarchers(
-            "/swagger-ui.html",
-            "/swagger-ui/**",
-            "/v3/api-docs",
-            "/v3/api-docs/**",
-            "/v3/api-docs.yaml")
+                                                // ----------------------------------
+                                                // RUTAS PÚBLICAS
+                                                // ----------------------------------
 
-            .permiAll()
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/auth/login",
+                                                                "/api/clientes/crear")
+                                                .permitAll()
 
-        // RUTAS PUBLICAS
+                                                // ----------------------------------
+                                                // CATÁLOGOS PÚBLICOS DE SOLO CONSULTA
+                                                // ----------------------------------
 
-        .requestMatchers(
-            HttpMethod.POST,
-            "/auth/login",
-            "/api/clientes/crear")
+                                                // Permitir la consulta de localidades y barrios
+                                                // sin requerir autenticación previa.
+                                                // Estos catálogos son utilizados en los formularios
+                                                // de registro de clientes y trabajadores.
 
-            .permitAll()
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/localidades",
+                                                                "/api/localidades/**",
+                                                                "/api/barrios",
+                                                                "/api/barrios/**")
+                                                .permitAll()
 
-        // CATALOGOS PUBLICOS DE SOLO CONSULTA
+                                                // ----------------------------------
+                                                // GESTIÓN DE CLIENTES
+                                                // ----------------------------------
 
-        // Permitir la consulta de localidades y barrios
-        // sin requerir autenticación previa.
-        // Estos catálogos son utilizados en los formularios
-        // de registro de clientes y trabajadores
+                                                // Consultar clientes
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/clientes",
+                                                                "/api/clientes/**")
+                                                .hasAnyAuthority(
+                                                                "ROLE_MANICURISTA",
+                                                                "ROLE_PERSONA_ESPECIALIZADA_EN_DEPILACIONES")
 
-        .requestMatchers(
-            HttpMethod.GET,
-            "/api/localidades",
-            "/api/localidades/**",
-            "/api/barrios",
-            "/api/barrios/**")
+                                                // Buscar clientes mediante POST
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/api/clientes/buscar")
+                                                .hasAnyAuthority(
+                                                                "ROLE_MANICURISTA",
+                                                                "ROLE_PERSONA_ESPECIALIZADA_EN_DEPILACIONES")
 
-            .permitAll ()
+                                                // Actualizar clientes
+                                                .requestMatchers(
+                                                                HttpMethod.PUT,
+                                                                "/api/clientes/**")
+                                                .hasAnyAuthority(
+                                                                "ROLE_MANICURISTA",
+                                                                "ROLE_PERSONA_ESPECIALIZADA_EN_DEPILACIONES")
 
-        //GESTION DE CLIENTES
+                                                // Eliminar clientes
+                                                .requestMatchers(
+                                                                HttpMethod.DELETE,
+                                                                "/api/clientes/**")
+                                                .hasAnyAuthority(
+                                                                "ROLE_MANICURISTA",
+                                                                "ROLE_PERSONA_ESPECIALIZADA_EN_DEPILACIONES")
 
-        .resquestMatchers(
-            HttpMethod.GET,
-            "/api/clientes",
-            "/api/clientes/**")
+                                                // ----------------------------------
+                                                // GESTIÓN DE TRABAJADORES
+                                                // ----------------------------------
 
-        .hasAnyAuthority(
-            "ROLE_ADMIN",
-            "ROLE_TRABAJADOR",
-            "ROLE_CLIENTE")
+                                                .requestMatchers(
+                                                                "/api/trabajadores",
+                                                                "/api/trabajadores/**")
+                                                .hasAuthority("ROLE_ADMIN")
 
-            //Buscar clientes mediante POST
-        .requestMatchers(
-            HttpMethod.POST,
-            "/api/clientes/buscar")
-        .hasAnyAuthority(
-            "ROLE_ADMIN",
-            "ROLE_TRABAJADOR",
-            "ROLE_CLIENTE")
+                                                // ----------------------------------
+                                                // GESTIÓN DE USUARIOS
+                                                // ----------------------------------
 
-            //Actualizar clientes
-            .requestMatchers(
-                HttpMethod.PUT,
-                "/api/clientes/**")
+                                                .requestMatchers(
+                                                                "/api/usuarios",
+                                                                "/api/usuarios/**")
+                                                .hasAuthority("ROLE_ADMIN")
 
-                .hasAnyAuthority(
-                    "ROLE_ADMIN",
-                    "ROLE_TRABAJADOR")
+                                                // ----------------------------------
+                                                // DEMÁS SOLICITUDES
+                                                // ----------------------------------
 
-            //Eliminar clientes
+                                                .anyRequest()
+                                                .denyAll())
 
-        .requestMatchers(
-            HttpMethod.DELETE,
-            "/api/clientes/**")
-
-        .hasAuthority("ROLE_ADMIN")
-
-            // GESTION DE TRABAJADORES
-
-        .requestMatchers(
-            "/api/trabajadores",
-            "/api/trabajadores/**")
-        .hasAuthority("ROLE_ADMIN")
-
-            // GESTION DE USUARIOS
-
-        .requestMatchers(
-            "/api/usuarios",
-            "/api/usuarios/**")
-
-        .hasAuthority("ROLE_ADMIN")
-
-            //DEMAS SOLICITUDES
-
-        .anyRequest()
-        .denyAll()
-
-          // Registrar nuestro filtro JWT
-        .addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
+                                // Registrar nuestro filtro JWT
+                                .addFilterBefore(
+                                                jwtFilter,
+                                                UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
- }
 
-
-        //2. PROVEEDOR DE AuthenticationConfiguration
+        // PROVEEDOR DE AUTENTICACIÓN
 
         @Bean
-        public DaoAuthenticationProvider authenticationProvider(){
+        public DaoAuthenticationProvider authenticationProvider() {
 
-               // Establecer el servicio encargado de consultar usuarios
-                DaoAuthenticationProvider provider = new DaoAuthenticationProvider(detallesUsuarioService);
+                // Establecer el servicio encargado de consultar usuarios
+                DaoAuthenticationProvider provider = new DaoAuthenticationProvider(
+                                detallesUsuarioService);
 
                 // Establecer el mecanismo de verificación de contraseñas
                 provider.setPasswordEncoder(passwordEncoder);
@@ -201,30 +223,28 @@ public class SecurityConfig {
                 return provider;
         }
 
-    //3. ADMINISTRADOR DE AUTENTICACION
+        //ADMINISTRADOR DE AUTENTICACIÓN
 
-    @Bean
-    public AuthenticationManager authenticationManager(){
+        @Bean
+        public AuthenticationManager authenticationManager() {
 
         return new ProviderManager(authenticationProvider());
-    }
 
-    //4.CONFIGURACION DE CORS
+        // 4. CONFIGURACIÓN DE CORS
 
-    @Bean
+        @Bean
+        public CorsConfigurationSource corsConfigurationSource() {
 
-    public CorsConfigurationSource corsConfigurationSource(){
+                CorsConfiguration configuration = new CorsConfiguration();
 
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        //Origenes autorizados para consumir nuestra API
+                // Orígenes autorizados para consumir nuestra API
                 configuration.setAllowedOrigins(List.of(
                                 // el frontend de react se ejecuta en el puerto 5173 y el backend en el puerto
                                 // 6031
                                 "http://localhost:5173",
                                 "http://localhost:6031"));
 
-        // Métodos HTTP permitidos
+                // Métodos HTTP permitidos
                 configuration.setAllowedMethods(List.of(
                                 "GET",
                                 "POST",
@@ -233,34 +253,33 @@ public class SecurityConfig {
                                 "DELETE",
                                 "OPTIONS"));
 
-         // Encabezados permitidos en las solicitudes
+                // Encabezados permitidos en las solicitudes
                 configuration.setAllowedHeaders(List.of(
                                 "Authorization",
                                 "Content-Type",
                                 "Accept"));
 
-        // Encabezados disponibles para el frontend
+                // Encabezados disponibles para el frontend
                 configuration.setExposedHeaders(List.of(
                                 "WWW-Authenticate"));
 
-        // No utilizaremos cookies para la autenticación
+                // No utilizaremos cookies para la autenticación
                 configuration.setAllowCredentials(false);
 
-        // Tiempo de almacenamiento de la respuesta preflight
+                // Tiempo de almacenamiento de la respuesta preflight
                 configuration.setMaxAge(3600L);
 
-          // Aplicar la configuración a todas las rutas
+                // Aplicar la configuración a todas las rutas
                 UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
                 source.registerCorsConfiguration(
                                 "/**",
                                 configuration);
 
-        return source;
+                return source;
+        }
 
-    }
-
-    // 5. EVITAR EL REGISTRO DUPLICADO DEL FILTRO JWT
+        // EVITAR EL REGISTRO DUPLICADO DEL FILTRO JWT
 
         @Bean
         public FilterRegistrationBean<JwtFilter> jwtFilterRegistration() {
@@ -274,6 +293,8 @@ public class SecurityConfig {
                 return registration;
 
     }
+
+
 
     }
 
