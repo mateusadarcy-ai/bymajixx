@@ -32,5 +32,5 @@ public class Trabajador extends Usuario{
     private String estado;
 
     private String turno;
-
+ 
 }

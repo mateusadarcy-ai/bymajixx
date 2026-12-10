@@ -21,7 +21,7 @@ TrabajadorDtoRespose actualizar(Long id, TrabajadorDto trabajadorDto);
 
 
 //eliminar
-String eliminar (Long id);
+TrabajadorDtoRespose eliminar (Long id);
 
 
 }
