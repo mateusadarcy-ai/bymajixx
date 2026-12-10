@@ -46,5 +46,4 @@ public class DetallesUsuarioService implements UserDetailsService {
                     .build();
 
         }
-    
 }

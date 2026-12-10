@@ -41,7 +41,7 @@ public class SecurityConfig {
         private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
         // Manejador de errores de autorización
-        private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
+        private final JwtAccesDeniedHandler jwtAccessDeniedHandler;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)throws Exception{
@@ -72,7 +72,7 @@ public class SecurityConfig {
 
         .authenticationEntryPoint(jwtAuthenticationEntryPoint)
 
-        .accessDeniedHandle(jwtAccessDeniedHandler))
+        .accessDeniedHandler(jwtAccessDeniedHandler))
 
         //Registrar el proveedor de autenticación
         .authenticationProvider(authenticationProvider())
@@ -80,6 +80,7 @@ public class SecurityConfig {
         //REGLAS DE AUTORIZACION
 
         .authorizeHttpRequests(auth -> auth)
+
 
         //Permitir el procesamiento interno de errores
         .dispatcherTypeMatchers(DispatcherType.ERROR)
@@ -183,6 +184,8 @@ public class SecurityConfig {
         .addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+ }
+
 
         //2. PROVEEDOR DE AuthenticationConfiguration
 
@@ -204,6 +207,7 @@ public class SecurityConfig {
     public AuthenticationManager authenticationManager(){
 
         return new ProviderManager(authenticationProvider());
+    }
 
     //4.CONFIGURACION DE CORS
 
@@ -270,8 +274,6 @@ public class SecurityConfig {
                 return registration;
 
     }
-
-
 
     }
 
