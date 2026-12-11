@@ -20,8 +20,6 @@ public class UsuarioDtoResponsety {
 
     private String apell;
 
-    private String direc;
-
     private String tele;
 
     // Ubicación
